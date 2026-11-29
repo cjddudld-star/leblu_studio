@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>leblu office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="leblu office">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232E4A7D'/%3E%3Ctext x='32' y='43' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E르%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  :root{
+    --cream:#F6F2EA; --cream2:#EFE8DB; --card:#FFFFFF; --ink:#1C1B19; --ink2:#514B42;
+    --muted:#8C857A; --line:#EDE7DB; --gold:#B58A4E; --indigo:#2E4A7D;
+    --green:#1F9D6B; --red:#DD503B; --shadow:0 10px 26px rgba(64,50,30,.07),0 2px 6px rgba(64,50,30,.04);
+  }
+  body{
+    font-family:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Noto Sans CJK KR","Apple SD Gothic Neo","Pretendard","Helvetica Neue",Helvetica,"Liberation Sans",Arial,"Noto Sans KR","Malgun Gothic",sans-serif;
+    background:var(--cream); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--cream);padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  @media(min-width:520px){
+    body{background:#E7E0D2}
+    .app{box-shadow:0 24px 60px rgba(60,45,25,.16),0 0 0 1px rgba(0,0,0,.03);border-radius:34px;margin:26px auto 40px;min-height:calc(100vh - 66px)}
+    .app .hdr{border-radius:34px 34px 0 0}
+  }
+
+  /* ── header ── */
+  .hdr{
+    position:sticky;top:0;z-index:30;background:rgba(246,242,234,.92);
+    backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 18px 10px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{
+    width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(155deg,#3D5A8C,#1E2F52);color:#fff;font-weight:800;font-size:19px;
+    box-shadow:0 6px 14px rgba(46,74,125,.28);letter-spacing:-1px
+  }
+  .brand h1{margin:0;font-size:20px;line-height:1.15;letter-spacing:-.6px;font-weight:800}
+  .brand p{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .snap{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#6E6558;
+    background:#FBF8F2;border:1px solid #E7DECF;border-radius:999px;padding:7px 11px;letter-spacing:.4px;
+    box-shadow:0 2px 5px rgba(90,70,40,.05)
+  }
+  .snap .dot{width:6px;height:6px;border-radius:50%;background:#C9A227}
+
+  /* ── tabs ── */
+  .tabs{
+    position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:29;background:rgba(246,242,234,.92);
+    backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+    display:flex;gap:8px;overflow-x:auto;padding:6px 18px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    font:inherit;font-size:13px;font-weight:700;letter-spacing:-.3px;color:#3A352D;
+    background:#fff;border:1px solid #E9E1D3;border-radius:999px;padding:9px 14px;
+    box-shadow:0 3px 8px rgba(80,62,38,.05);cursor:pointer;transition:transform .15s,background .2s,color .2s;
+  }
+  .tab:active{transform:scale(.96)}
+  .tab[aria-selected="true"]{background:#1C1B19;color:#fff;border-color:#1C1B19;box-shadow:0 6px 16px rgba(28,27,25,.22)}
+  .tab .ico{font-size:14px;line-height:1}
+
+  /* ── layout ── */
+  main{padding:4px 18px 0}
+  .card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.025)}
+  .view[hidden]{display:none}
+  .view{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ── hero ── */
+  .hero{
+    padding:22px 20px 20px;border-radius:26px;
+    background:
+      radial-gradient(120% 90% at 88% -10%,#FFF6DF 0%,rgba(255,246,223,0) 62%),
+      radial-gradient(90% 70% at 0% 0%,#FFFDF7 0%,rgba(255,253,247,0) 70%),
+      linear-gradient(170deg,#FBF6EA 0%,#F4ECDC 100%);
+    border:1px solid #EFE6D4;
+  }
+  .eyebrow{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:12px}
+  .eyebrow i{display:block;width:24px;height:2px;background:#D9BE8E;border-radius:2px}
+  .hero h2{margin:0;font-size:21.5px;line-height:1.46;letter-spacing:-1px;font-weight:800;word-break:keep-all}
+  .hero h2 .hl{display:inline-block;white-space:nowrap;background:linear-gradient(transparent 60%,#F5DE9E 60%,#F5DE9E 94%,transparent 94%);padding:0 3px;border-radius:2px}
+  .hero .sub{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#7E7568;letter-spacing:-.2px}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#423C33;
+    background:rgba(255,255,255,.86);border:1px solid #EBE1CE;border-radius:999px;padding:7px 11px;letter-spacing:-.2px}
+  .badge .b{width:7px;height:7px;border-radius:50%}
+  .b.green{background:var(--green);box-shadow:0 0 0 3px rgba(31,157,107,.14)}
+  .b.red{background:var(--red);box-shadow:0 0 0 3px rgba(221,80,59,.14)}
+
+  /* ── map ── */
+  .mapcard{margin-top:14px;padding:16px 14px 14px}
+  .cardhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+  .cardhead h3{margin:0;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#8A8071;white-space:nowrap}
+  .cardhead span{font-size:11px;color:#A79C8B;letter-spacing:-.2px}
+  .mapwrap{position:relative;border-radius:18px;line-height:0}
+  .mapwrap img{width:100%;display:block;border-radius:18px;background:#F8EEDC}
+  .pin{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    font:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.4px;color:#28241E;
+    background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);border-radius:999px;
+    padding:7px 11px 7px 9px;cursor:pointer;line-height:1;
+    box-shadow:0 6px 16px rgba(70,52,28,.20),0 1px 3px rgba(70,52,28,.12);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .pin:active{transform:translate(-50%,-50%) scale(.94)}
+  .pin .e{font-size:13px;line-height:1}
+  .pin .nd{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#E23F2C;border:1.5px solid #fff;box-shadow:0 0 0 2px rgba(226,63,44,.14)}
+  .maphint{margin:11px 4px 0;font-size:11px;color:#9B9081;letter-spacing:-.2px;display:flex;align-items:center;gap:5px}
+
+  /* ── section ── */
+  .section{margin-top:22px}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px}
+  .sechead h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:7px}
+  .sechead h3 em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#1C1B19;border-radius:999px;padding:2px 8px}
+  .sechead span{font-size:11px;color:#A29785}
+
+  .list{padding:4px 0;overflow:hidden}
+  .row{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;font:inherit;background:none;border:0;
+    padding:13px 14px;cursor:pointer;color:inherit;position:relative;
+  }
+  .row+.row{border-top:1px solid #F2ECE1}
+  .row:active{background:#FCFAF5}
+  .dchip{
+    flex:0 0 auto;min-width:44px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.2px;
+    border-radius:9px;padding:6px 7px;background:#FBE8E4;color:#C33E2A;
+  }
+  .dchip.soon{background:#F4F1E6;color:#8A7038}
+  .row .rt{min-width:0;flex:1}
+  .row .rt b{display:block;font-size:13px;font-weight:700;letter-spacing:-.35px;line-height:1.35}
+  .row .rt small{display:block;margin-top:2px;font-size:11px;color:#948A7B;letter-spacing:-.2px;line-height:1.4}
+  .row .arw{flex:0 0 auto;color:#C6BBA9;font-size:15px;line-height:1}
+
+  /* ── part detail ── */
+  .parthead{display:flex;align-items:center;gap:12px;padding:14px 4px 16px}
+  .parthead .pi{
+    width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;font-size:22px;
+    background:#fff;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.03)
+  }
+  .parthead h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.7px}
+  .parthead p{margin:3px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.2px}
+
+  .task{padding:16px;margin-bottom:10px}
+  .tasktop{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .chip{font-size:10px;font-weight:800;letter-spacing:.2px;border-radius:7px;padding:4px 7px}
+  .chip.d1{background:#FBE8E4;color:#C33E2A}
+  .chip.wait{background:#F1EEE2;color:#8A7038}
+  .chip.done{background:#E7F4ED;color:#1B7E57}
+  .chip.info{background:#EAF0F8;color:#2E4A7D}
+  .due{margin-left:auto;font-size:10.5px;font-weight:700;color:#A2957F;letter-spacing:-.1px}
+  .task h4{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.45px;line-height:1.4}
+  .task .meta{margin:5px 0 0;font-size:11.5px;color:#8E8475;line-height:1.5;letter-spacing:-.2px}
+  .task ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  .task li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.55;color:#3E3931;letter-spacing:-.25px}
+  .task li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#CDBF9F}
+  .task li b{font-weight:800;color:var(--indigo)}
+  .task li .money{font-weight:800;color:#2A2723;font-variant-numeric:tabular-nums}
+  .ledger{display:grid;grid-template-columns:1fr auto;gap:8px 10px;margin-top:12px;padding-top:12px;border-top:1px dashed #EFE7D8;font-size:12px}
+  .ledger dt{color:#8E8475;letter-spacing:-.2px}
+  .ledger dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .ledger dd.total{color:var(--indigo);font-weight:800}
+  .note{
+    margin-top:10px;font-size:11.5px;line-height:1.55;color:#7C7264;background:#FBF8F1;
+    border:1px dashed #E9DFCB;border-radius:12px;padding:10px 12px;letter-spacing:-.2px
+  }
+  .note b{color:#5A5142}
+
+  .footer{margin:26px 4px 0;text-align:center;font-size:10.5px;color:#B3A793;letter-spacing:.3px;line-height:1.7}
+  .footer b{color:#8E8271;font-weight:700;letter-spacing:.6px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <div class="brand">
+      <div class="mark">르</div>
+      <div>
+        <h1>leblu office</h1>
+        <p>㈜르블르스튜디오 · 5개 파트 가동 중</p>
+      </div>
+    </div>
+    <div class="snap"><span class="dot"></span>SNAPSHOT · 11.29</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="파트 선택">
+    <button class="tab" role="tab" data-id="office" aria-selected="true"><span class="ico">🏢</span>오피스</button>
+    <button class="tab" role="tab" data-id="vendors" aria-selected="false"><span class="ico">🧵</span>거래처·납기</button>
+    <button class="tab" role="tab" data-id="news" aria-selected="false"><span class="ico">🎨</span>카드뉴스</button>
+    <button class="tab" role="tab" data-id="reels" aria-selected="false"><span class="ico">🎬</span>개인 릴스</button>
+    <button class="tab" role="tab" data-id="tax" aria-selected="false"><span class="ico">🧾</span>정산·세무</button>
+    <button class="tab" role="tab" data-id="car" aria-selected="false"><span class="ico">🚗</span>일정·차량</button>
+  </nav>
+
+  <main>
+
+    <!-- ══ OFFICE ══ -->
+    <section class="view" id="view-office">
+      <div class="card hero">
+        <div class="eyebrow"><i></i>WORKSPACE</div>
+        <h2>채현님, 오늘 챙길<br><span class="hl">5개 파트가</span> 준비돼 있어요</h2>
+        <p class="sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+        <div class="badges">
+          <span class="badge"><i class="b green"></i>가동 5파트</span>
+          <span class="badge"><i class="b red"></i>내일 마감 2건</span>
+          <span class="badge"><i class="b red"></i>D-1 던스트 322</span>
+        </div>
+      </div>
+
+      <div class="card mapcard">
+        <div class="cardhead">
+          <h3>SINGLE-FLOOR PLAN · 5 ROOMS + LOUNGE</h3>
+        </div>
+        <div class="mapwrap">
+          <img src="./leblu_office_map.png" alt="르블루 오피스 단층 평면도 5개 방과 중앙 라운지 일러스트">
+          <button class="pin" data-go="vendors" style="--x:17%;--y:27%"><span class="e">🧵</span>거래처·납기<i class="nd"></i></button>
+          <button class="pin" data-go="car" style="--x:47.5%;--y:26%"><span class="e">🚗</span>일정·차량<i class="nd"></i></button>
+          <button class="pin" data-go="news" style="--x:80%;--y:28.5%"><span class="e">🎨</span>카드뉴스<i class="nd"></i></button>
+          <button class="pin" data-go="tax" style="--x:18%;--y:57%"><span class="e">🧾</span>정산·세무<i class="nd"></i></button>
+          <button class="pin" data-go="reels" style="--x:80%;--y:56%"><span class="e">🎬</span>개인 릴스<i class="nd"></i></button>
+        </div>
+        <p class="maphint">📍 핀을 누르면 그 방으로 이동 · 빨간 점은 확인 필요</p>
+      </div>
+
+      <section class="section">
+        <div class="sechead">
+          <h3>이번 주 마감 <em>2</em></h3>
+          <span>11.29 기준</span>
+        </div>
+        <div class="card list">
+          <button class="row" data-go="vendors">
+            <span class="dchip">D-1</span>
+            <span class="rt">
+              <b>던스트 27SS 322</b>
+              <small>라벨 4종 400장 재발주 · 2컬러 재워싱 납기 피드백</small>
+            </span>
+            <span class="arw">›</span>
+          </button>
+          <button class="row" data-go="tax">
+            <span class="dchip">D-1</span>
+            <span class="rt">
+              <b>해성글로벌 11월 마감</b>
+              <small>1,839,090원 세금계산서 발행 · 11.30 월</small>
+            </span>
+            <span class="arw">›</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>㈜르블르스튜디오 내부 대시보드 · 2026.11.29 스냅샷</div>
+    </section>
+
+    <!-- ══ 거래처·납기 ══ -->
+    <section class="view" id="view-vendors" hidden>
+      <div class="parthead">
+        <div class="pi">🧵</div>
+        <div><h2>거래처·납기</h2><p>던스트 27SS · 27SUMMER 진행 상황</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip d1">D-1 마감</span>
+          <span class="due">11.30 월</span>
+        </div>
+        <h4>던스트 27SS 322</h4>
+        <ul>
+          <li>라벨 4종 <b>400장</b> 재발주 — 르블루 부담</li>
+          <li><b>2컬러</b> 재워싱 납기 피드백</li>
+        </ul>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">확인</span>
+          <span class="due">오늘 10:04 수정본</span>
+        </div>
+        <h4>던스트 27SS <span style="color:#2E4A7D">7B322</span> 패킹리스트</h4>
+        <p class="meta">10:04 수정본 전산 반영 확인</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip done">확정</span>
+          <span class="due">납기 2027-01-31</span>
+        </div>
+        <h4>던스트 27SUMMER 확정</h4>
+        <dl class="ledger">
+          <dt>스타일 수</dt><dd>14 SKU</dd>
+          <dt>수량</dt><dd>4,050 PCS</dd>
+          <dt>금액</dt><dd class="total">158,892,000원</dd>
+        </dl>
+        <div class="note"><b>중국수출 11 SKU</b> 완제품 GB TEST — 2027-01-22까지 의뢰</div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip info">진행</span>
+          <span class="due">잔여 스타일</span>
+        </div>
+        <h4>던스트 27SPRING 자체검사</h4>
+        <p class="meta">남은 스타일 자체검사 진행 상황 확인</p>
+      </div>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>거래처·납기 · 2026.11.29 스냅샷</div>
+    </section>
+
+    <!-- ══ 카드뉴스 ══ -->
+    <section class="view" id="view-news" hidden>
+      <div class="parthead">
+        <div class="pi">🎨</div>
+        <div><h2>카드뉴스</h2><p>@leblu_studio · Canva ‘피클’ 폴더</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">게시 대기</span>
+          <span class="due">11/29 제작</span>
+        </div>
+        <h4>리뉴얼 1호 · ‘오더 설득’ 3종</h4>
+        <p class="meta">Canva ‘피클’ 폴더 업로드 완료</p>
+        <ul>
+          <li><b>INSIGHT 014</b> · <b>NOTES 015</b> · <b>LOG 015</b></li>
+          <li>대외 약속 표현 2곳 확인 후 게시 대기</li>
+        </ul>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip info">폴더 대기</span>
+          <span class="due">11/27 · 11/28</span>
+        </div>
+        <h4>제작분 6종</h4>
+        <p class="meta">Canva ‘피클’ 폴더에 대기 중</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip done">가동</span>
+          <span class="due">매일 06:00</span>
+        </div>
+        <h4>신규 3종 주제 제안</h4>
+        <p class="meta">매일 오전 06:00 루틴 가동 중</p>
+      </div>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>카드뉴스 · 2026.11.29 스냅샷</div>
+    </section>
+
+    <!-- ══ 개인 릴스 ══ -->
+    <section class="view" id="view-reels" hidden>
+      <div class="parthead">
+        <div class="pi">🎬</div>
+        <div><h2>개인 릴스</h2><p>@lechaechaechae · 매일 아침 업로드</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip done">7일 연속</span>
+          <span class="due">11/23 ~ 11/29</span>
+        </div>
+        <h4>7일 연속 업로드 달성</h4>
+        <p class="meta">11/29 일요일 출근 릴스 업로드 완료</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip info">다음 주</span>
+          <span class="due">촬영 소재 4축</span>
+        </div>
+        <h4>촬영 소재 4축</h4>
+        <ul>
+          <li>① 내가 만든 옷 2탄 — “3년 전 바지”</li>
+          <li>② 얼굴 없는 1인칭 ‘손’ 컷</li>
+          <li>③ 이동길 · 현장 컷</li>
+          <li>④ 대표의 기준 1컷</li>
+        </ul>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip done">가동</span>
+          <span class="due">매일 07:30</span>
+        </div>
+        <h4>릴스 주제 10선 제안</h4>
+        <p class="meta">매일 오전 07:30 날씨·일정 연동 자동 제안</p>
+      </div>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>개인 릴스 · 2026.11.29 스냅샷</div>
+    </section>
+
+    <!-- ══ 정산·세무 ══ -->
+    <section class="view" id="view-tax" hidden>
+      <div class="parthead">
+        <div class="pi">🧾</div>
+        <div><h2>정산·세무</h2><p>11월 마감 · 확인 대기 건</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip d1">발행 예정</span>
+          <span class="due">11.30 월</span>
+        </div>
+        <h4>해성글로벌 11월 마감</h4>
+        <dl class="ledger">
+          <dt>공급가</dt><dd>1,671,900원</dd>
+          <dt>VAT</dt><dd>167,190원</dd>
+          <dt>합계</dt><dd class="total">1,839,090원</dd>
+        </dl>
+        <div class="note"><b>수금 계좌 변경</b> — 신한 140-012-397401<br>입금 전 유선 확인 필요</div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">확인 대기</span>
+          <span class="due">11/28 10:11</span>
+        </div>
+        <h4>NICE평가정보 · 롯데카드 크레딧케어</h4>
+        <p class="meta">신용정보 변동 알림 확인 대기</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">본인 확인</span>
+          <span class="due">164,300원</span>
+        </div>
+        <h4>KG이니시스 결제</h4>
+        <p class="meta">결제 본인 확인 대기</p>
+      </div>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>정산·세무 · 2026.11.29 스냅샷</div>
+    </section>
+
+    <!-- ══ 일정·차량 ══ -->
+    <section class="view" id="view-car" hidden>
+      <div class="parthead">
+        <div class="pi">🚗</div>
+        <div><h2>일정·차량</h2><p>예약 대기 · 홈페이지 반영</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">예약 대기</span>
+          <span class="due">서비스센터</span>
+        </div>
+        <h4>BMW 220i 구동장치 점검</h4>
+        <p class="meta">서비스센터 예약 대기</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip info">12월 안</span>
+          <span class="due">건강보험</span>
+        </div>
+        <h4>스케일링 치과 예약</h4>
+        <p class="meta">12월 안으로 예약 필요</p>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">검토</span>
+          <span class="due">www.leblustudio.com</span>
+        </div>
+        <h4>홈페이지 반영 검토</h4>
+        <ul>
+          <li>빈칸 <b>4개</b> 채우기</li>
+          <li><b>20개</b> 기획 아이템 PPT 도안 반영 검토</li>
+        </ul>
+      </div>
+
+      <div class="footer"><b>LEBLU OFFICE</b><br>일정·차량 · 2026.11.29 스냅샷</div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+
+  function show(id, scroll){
+    var found = false;
+    views.forEach(function(v){
+      var on = v.id === 'view-' + id;
+      v.hidden = !on;
+      if(on) found = true;
+    });
+    if(!found) return;
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.dataset.id === id ? 'true' : 'false');
+    });
+    var active = tabs.filter(function(t){ return t.dataset.id === id; })[0];
+    if(active && active.scrollIntoView){
+      active.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+    }
+    if(scroll){
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var tab = e.target.closest ? e.target.closest('.tab') : null;
+    if(tab){ show(tab.dataset.id, true); return; }
+    var go = e.target.closest ? e.target.closest('[data-go]') : null;
+    if(go){ show(go.dataset.go, true); }
+  });
+
+  // 좁은 화면에서 첫 탭이 잘리지 않도록
+  if(window.innerWidth < 380){ document.querySelector('.brand h1').style.fontSize = '18px'; }
+})();
+</script>
+</body>
+</html>
