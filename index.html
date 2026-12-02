@@ -195,7 +195,7 @@
         <p>㈜르블르스튜디오 · 5개 파트 가동 중</p>
       </div>
     </div>
-    <div class="snap"><span class="dot"></span>SNAPSHOT · 12.02</div>
+    <div class="snap"><span class="dot"></span>SNAPSHOT · 12.03</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="파트 선택">
@@ -218,7 +218,7 @@
         <div class="badges">
           <span class="badge"><i class="b green"></i>가동 5파트</span>
           <span class="badge"><i class="b red"></i>오늘 챙길 일 3건</span>
-          <span class="badge"><i class="b green"></i>3~14°C · 먼지 좋음 · 밤 비</span>
+          <span class="badge"><i class="b green"></i>4~12°C · 오전 비 · 낮 맑음</span>
         </div>
       </div>
 
@@ -240,44 +240,80 @@
       <section class="section">
         <div class="sechead">
           <h3>오늘 마감 · 챙길 일 <em>3</em></h3>
-          <span>12.02 기준</span>
+          <span>12.03 기준</span>
         </div>
         <div class="card list">
           <button class="row" data-go="vendors">
-            <span class="dchip">오늘</span>
+            <span class="dchip">정오</span>
             <span class="rt">
-              <b>대경실업 11월 마감 단가 확인</b>
-              <small>92,109,600원 유효본 중 367장(ISHPT01·PV251·오뮤) 단가 0원</small>
-            </span>
-            <span class="arw">›</span>
-          </button>
-          <button class="row" data-go="tax">
-            <span class="dchip">회신</span>
-            <span class="rt">
-              <b>㈜디버 · ㈜해성인터내셔날 회신</b>
-              <small>디버 272,030원 · 해성 701,800원 거래명세서 확인 회신</small>
+              <b>던스트 11월 구매확인서 3건</b>
+              <small>11/20·27·30 자 · 이상 있을 시 오늘(12/3) 정오까지 회신</small>
             </span>
             <span class="arw">›</span>
           </button>
           <button class="row" data-go="vendors">
-            <span class="dchip soon">대기</span>
+            <span class="dchip">D-1</span>
             <span class="rt">
-              <b>던스트 322 라벨 · GB TEST</b>
-              <small>UDPA7B322 라벨·납기연장 회신 대기 · 27SUMMER 1/22 마감</small>
+              <b>던스트 27FALL 사전견적서</b>
+              <small>12/4(금) 마감 · 최종 촬영샘플작지 기준 가견적 제출</small>
+            </span>
+            <span class="arw">›</span>
+          </button>
+          <button class="row" data-go="vendors">
+            <span class="dchip soon">FAIL</span>
+            <span class="rt">
+              <b>KOTITI UDPA7B233 성적서 FAIL</b>
+              <small>(A)B1·(A)B2 2컬러 모두 FAIL · 상담 조진희 02-3451-7317</small>
             </span>
             <span class="arw">›</span>
           </button>
         </div>
       </section>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>㈜르블르스튜디오 내부 대시보드 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>㈜르블르스튜디오 내부 대시보드 · 2026.12.03 스냅샷</div>
     </section>
 
     <!-- ══ 거래처·납기 ══ -->
     <section class="view" id="view-vendors" hidden>
       <div class="parthead">
         <div class="pi">🧵</div>
-        <div><h2>거래처·납기</h2><p>대경 마감 단가 · 해성 회신 · 던스트 대기</p></div>
+        <div><h2>거래처·납기</h2><p>구매확인서 정오 · 27FALL 견적 · 성적서</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip d1">오늘 정오</span>
+          <span class="due">12/02 수신</span>
+        </div>
+        <h4>던스트 11월 구매확인서 3건</h4>
+        <ul>
+          <li><b>발행일:</b> 11/20 · 11/27 · 11/30 (이카운트 수신문서)</li>
+          <li>수량·금액 확인 후 이상 있을 경우 <b>12/3(목) 정오</b>까지 회신</li>
+        </ul>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip d1">12/4 마감</span>
+          <span class="due">예두희 부장 요청</span>
+        </div>
+        <h4>던스트 27FALL 사전견적서</h4>
+        <ul>
+          <li>최종 촬영샘플작지 기준 가견적 (12/4 금 마감)</li>
+          <li>스타일 번호 · 원단 폭 · 가요척 · 미확정 대체감 표기 (26FW/27SS 수주 기준)</li>
+        </ul>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip d1">성적서 FAIL</span>
+          <span class="due">12/02 판정</span>
+        </div>
+        <h4>KOTITI · KATRI 성적서 현황</h4>
+        <ul>
+          <li><b>KOTITI FAIL:</b> UDPA7B233 <b>(A)B1 · (A)B2</b> 모두 FAIL (상담 조진희 02-3451-7317)</li>
+          <li><b>KATRI PASS:</b> UDPA7B231(B1) 완제품 적합 · 겉감 4건(B231·B234) 수신</li>
+        </ul>
       </div>
 
       <div class="card task">
@@ -333,7 +369,7 @@
         <div class="note"><b>중국수출 11 SKU</b> 완제품 GB TEST — 2027-01-22까지 의뢰 (11/27 안내 미회신)</div>
       </div>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>거래처·납기 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>거래처·납기 · 2026.12.03 스냅샷</div>
     </section>
 
     <!-- ══ 카드뉴스 ══ -->
@@ -345,11 +381,11 @@
 
       <div class="card task">
         <div class="tasktop">
-          <span class="chip wait">컨펌 대기</span>
-          <span class="due">12/02 06:00</span>
+          <span class="chip info">제작 중</span>
+          <span class="due">12/03 07:08 컨펌</span>
         </div>
-        <h4>12월 2일(수) 신규 3종 주제안</h4>
-        <p class="meta">INSIGHT 015 · NOTES 016 · LOG 016 주제 선컨펌 대기</p>
+        <h4>12월 3일(목) 리뉴얼 2호 제작 중</h4>
+        <p class="meta">INSIGHT 015 · NOTES 016 · LOG 016 — 로컬 검수 후 Canva ‘피클’ 업로드 중</p>
       </div>
 
       <div class="card task">
@@ -383,7 +419,7 @@
         <p class="meta">매일 오전 06:00 루틴 가동 중</p>
       </div>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>카드뉴스 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>카드뉴스 · 2026.12.03 스냅샷</div>
     </section>
 
     <!-- ══ 개인 릴스 ══ -->
@@ -391,6 +427,15 @@
       <div class="parthead">
         <div class="pi">🎬</div>
         <div><h2>개인 릴스</h2><p>@lechaechaechae · 매일 아침 업로드</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">게시 대기</span>
+          <span class="due">12/02 밤 완성</span>
+        </div>
+        <h4>12/02 세미나·굴찜·밤 출근 6컷 릴스</h4>
+        <p class="meta">11.60초 · 양손 만세 커버(IMG_1598) · 캡션 A/B안 전달 완료</p>
       </div>
 
       <div class="card task">
@@ -425,7 +470,7 @@
         <p class="meta">매일 오전 07:30 날씨·일정 연동 자동 제안</p>
       </div>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>개인 릴스 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>개인 릴스 · 2026.12.03 스냅샷</div>
     </section>
 
     <!-- ══ 정산·세무 ══ -->
@@ -433,6 +478,31 @@
       <div class="parthead">
         <div class="pi">🧾</div>
         <div><h2>정산·세무</h2><p>12월 납부·연말 기한 · 매입 확인</p></div>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">확인 필요</span>
+          <span class="due">12/02 수신</span>
+        </div>
+        <h4>㈜효경테크 11월 마감내역</h4>
+        <dl class="ledger">
+          <dt>수량 (10월 이월 1건 포함)</dt><dd>7,041 PCS</dd>
+          <dt>공급가 / VAT</dt><dd>27,884,900 / 2,788,490원</dd>
+          <dt>합계</dt><dd class="total">30,673,390원</dd>
+        </dl>
+      </div>
+
+      <div class="card task">
+        <div class="tasktop">
+          <span class="chip wait">확인 필요</span>
+          <span class="due">12/02 수신</span>
+        </div>
+        <h4>라벨상사 · 제이엘프라스틱</h4>
+        <ul>
+          <li><b>라벨상사:</b> DUNST 공용 라벨 570개 <span class="money">50,160원</span> (VAT 포함)</li>
+          <li><b>제이엘프라스틱:</b> 11/05 거래명세서 확인 회신 대기 (이카운트)</li>
+        </ul>
       </div>
 
       <div class="card task">
@@ -513,8 +583,8 @@
 
       <div class="card task">
         <div class="tasktop">
-          <span class="chip wait">확인</span>
-          <span class="due">11.30 기준</span>
+          <span class="chip info">발행 완료</span>
+          <span class="due">12/02 발행</span>
         </div>
         <h4>해성글로벌 11월 마감</h4>
         <dl class="ledger">
@@ -522,7 +592,7 @@
           <dt>VAT</dt><dd>167,190원</dd>
           <dt>합계</dt><dd class="total">1,839,090원</dd>
         </dl>
-        <div class="note"><b>수금 계좌 변경</b> — 신한 140-012-397401<br>입금 전 유선 확인 필요</div>
+        <div class="note"><b>수금 계좌 변경</b> — 신한 140-012-397401<br>세금계산서 발행 완료 · 입금 전 유선 확인 필요</div>
       </div>
 
       <div class="card task">
@@ -543,7 +613,7 @@
         <p class="meta">결제 본인 확인 대기</p>
       </div>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>정산·세무 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>정산·세무 · 2026.12.03 스냅샷</div>
     </section>
 
     <!-- ══ 일정·차량 ══ -->
@@ -583,7 +653,7 @@
         </ul>
       </div>
 
-      <div class="footer"><b>LEBLU OFFICE</b><br>일정·차량 · 2026.12.02 스냅샷</div>
+      <div class="footer"><b>LEBLU OFFICE</b><br>일정·차량 · 2026.12.03 스냅샷</div>
     </section>
 
   </main>
